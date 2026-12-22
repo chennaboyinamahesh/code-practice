@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suraj Grand Hotel Management</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #65dcee;
+    color: #263238;
+}
+
+/* TOP CONTACT BAR */
+
+.topbar {
+    background: #b6a7a7;
+    color: rgb(23, 23, 23);
+    padding: 12px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.topbar a {
+    color: #7aaccd;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(120deg,#102b46,#176b87);
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+nav {
+    background: #102b46;
+    padding: 16px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(#0008,#0008),
+    url("https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1400")
+    center/cover;
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.hero h2 {
+    font-size: 38px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px #0001;
+}
+
+.rooms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.room {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f8fafc;
+    box-shadow: 0 3px 12px #0002;
+}
+
+.room img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.room-content {
+    padding: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 18px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+label {
+    font-weight: bold;
+}
+
+button {
+    background: #176b87;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #102b46;
+}
+
+.delete-btn {
+    background: #d32f2f;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #e7f8ed;
+    color: #08752b;
+    font-weight: bold;
+    display: none;
+    line-height: 1.8;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th,td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #176b87;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f1f5f9;
+}
+
+footer {
+    background: #102b46;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:600px) {
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .topbar {
+        justify-content: center;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP MOBILE NUMBER -->
+
+<div class="topbar">
+    <span>🏨 Welcome to suraj Grand Hotel</span>
+    <span>
+        📞 Contact:
+        <a href="tel:+919515346654">+91 95153 46654</a>
+    </span>
+</div>
+
+<!-- HOTEL HEADER -->
+
+<header>
+    <h1>🏨 Suraj GRAND HOTEL</h1>
+    <p>Luxury Stay | Comfort | Happiness</p>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#booking">Booking</a>
+    <a href="#records">History</a>
+</nav>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+    <h2>Welcome to suraj Grand Hotel</h2>
+    <p>Enjoy a wonderful and comfortable stay!</p>
+    <a href="#booking">
+        <button>Book Your Room</button>
+    </a>
+</section>
+
+<div class="container">
+
+<!-- ROOMS -->
+
+<section class="card" id="rooms">
+
+<h2>🛏️ Our Rooms</h2>
+
+<div class="rooms">
+
+<div class="room">
+<img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600">
+<div class="room-content">
+<h3>Single Room</h3>
+<h3>₹1,000 / Night</h3>
+<p>Comfortable room for one guest.</p>
+</div>
+</div>
+
+<div class="room">
+<img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600">
+<div class="room-content">
+<h3>Double Room</h3>
+<h3>₹2,000 / Night</h3>
+<p>Comfortable room for two guests.</p>
+</div>
+</div>
+
+<div class="room">
+<img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600">
+<div class="room-content">
+<h3>Luxury Suite</h3>
+<h3>₹4,000 / Night</h3>
+<p>Premium luxury experience.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- BOOKING -->
+
+<section class="card" id="booking">
+
+<h2>📝 Room Booking</h2>
+
+<form id="bookingForm">
+
+<label>Customer Name</label>
+<input type="text" id="name" required placeholder="Enter customer name">
+
+<label>Mobile Number</label>
+<input type="tel" id="phone" required pattern="[0-9]{10}" maxlength="10" placeholder="Enter 10 digit mobile number">
+
+<label>Select Room</label>
+<select id="room" required>
+<option value="1000">Single Room - ₹1000</option>
+<option value="2000">Double Room - ₹2000</option>
+<option value="4000">Luxury Suite - ₹4000</option>
+</select>
+
+<label>Check-in Date</label>
+<input type="date" id="checkin" required>
+
+<label>Check-out Date</label>
+<input type="date" id="checkout" required>
+
+<button type="submit">Confirm Booking</button>
+
+</form>
+
+<div id="result"></div>
+
+</section>
+
+<!-- BOOKING HISTORY -->
+
+<section class="card" id="records">
+
+<h2>📋 Booking History</h2>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+<th>Booking ID</th>
+<th>Customer</th>
+<th>Mobile</th>
+<th>Room</th>
+<th>Check-in</th>
+<th>Check-out</th>
+<th>Nights</th>
+<th>Amount</th>
+<th>Booking Date</th>
+<th>Booking Time</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="bookingList"></tbody>
+
+</table>
+
+</div>
+
+<h3 id="totalBookings">Total Bookings: 0</h3>
+
+<button onclick="clearHistory()" class="delete-btn">
+Clear All History
+</button>
+
+</section>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+<h2>🏨 suraj GRAND HOTEL</h2>
+<p>📞 Contact: <a style="color:#1b1b1a" href="tel:+919515346654">+91 95153 46654</a></p>
+<p>Thank you for choosing our hotel!</p>
+<p>© 2026 Mahi Grand Hotel Management</p>
+</footer>
+
+<script>
+
+let bookings = JSON.parse(
+    localStorage.getItem("mahiBookings") || "[]"
+);
+
+const form = document.getElementById("bookingForm");
+const checkin = document.getElementById("checkin");
+const checkout = document.getElementById("checkout");
+
+const today = new Date();
+
+const todayString = [
+    today.getFullYear(),
+    String(today.getMonth()+1).padStart(2,"0"),
+    String(today.getDate()).padStart(2,"0")
+].join("-");
+
+checkin.min = todayString;
+checkout.min = todayString;
+
+checkin.addEventListener("change", function() {
+    checkout.min = checkin.value;
+
+    if (checkout.value && checkout.value <= checkin.value) {
+        checkout.value = "";
+    }
+});
+
+function saveBookings() {
+    localStorage.setItem(
+        "mahiBookings",
+        JSON.stringify(bookings)
+    );
+}
+
+function displayBookings() {
+
+    let list = document.getElementById("bookingList");
+    list.innerHTML = "";
+
+    bookings.forEach(function(b,index) {
+
+        let row = document.createElement("tr");
+
+        let values = [
+            b.id,
+            b.name,
+            b.phone,
+            b.room,
+            b.checkin,
+            b.checkout,
+            b.nights,
+            "₹" + b.total,
+            b.date,
+            b.time
+        ];
+
+        values.forEach(function(value) {
+            let cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        let actionCell = document.createElement("td");
+        let deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-btn";
+
+        deleteButton.onclick = function() {
+            deleteBooking(index);
+        };
+
+        actionCell.appendChild(deleteButton);
+        row.appendChild(actionCell);
+
+        list.appendChild(row);
+
+    });
+
+    document.getElementById("totalBookings").textContent =
+        "Total Bookings: " + bookings.length;
+}
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let phone = document.getElementById("phone").value;
+
+    let roomSelect = document.getElementById("room");
+    let price = Number(roomSelect.value);
+
+    let roomName = roomSelect.selectedOptions[0]
+        .text.split(" - ")[0];
+
+    let start = new Date(checkin.value + "T00:00:00");
+    let end = new Date(checkout.value + "T00:00:00");
+
+    let nights = Math.round(
+        (end-start)/(1000*60*60*24)
+    );
+
+    if (nights <= 0) {
+        alert("Check-out must be after check-in!");
+        return;
+    }
+
+    let total = nights * price;
+
+    let now = new Date();
+
+    let bookingDate = now.toLocaleDateString("en-IN");
+
+    let bookingTime = now.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+    });
+
+    let booking = {
+
+        id: "MH" + Date.now(),
+        name: name,
+        phone: phone,
+        room: roomName,
+        checkin: checkin.value,
+        checkout: checkout.value,
+        nights: nights,
+        total: total,
+        date: bookingDate,
+        time: bookingTime
+
+    };
+
+    bookings.push(booking);
+
+    saveBookings();
+    displayBookings();
+
+    let result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        🎉 BOOKING CONFIRMED!<br>
+        Booking ID: ${booking.id}<br>
+        Customer: ${name}<br>
+        Room: ${roomName}<br>
+        Nights: ${nights}<br>
+        Total Amount: ₹${total}<br>
+        Booking Date: ${bookingDate}<br>
+        Booking Time: ${bookingTime}
+    `;
+
+    form.reset();
+
+    checkin.min = todayString;
+    checkout.min = todayString;
+
+});
+
+function deleteBooking(index) {
+
+    if(confirm("Delete this booking?")) {
+
+        bookings.splice(index,1);
+
+        saveBookings();
+        displayBookings();
+
+    }
+
+}
+
+function clearHistory() {
+
+    if(confirm("Delete all booking history?")) {
+
+        bookings = [];
+
+        saveBookings();
+        displayBookings();
+
+    }
+
+}
+
+displayBookings();
+
+</script>
+
+</body>
+</html>
